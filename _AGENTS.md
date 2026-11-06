@@ -51,3 +51,7 @@ apply these principles when implementing or reviewing:
 12. **implementation and review delivery.** when implementing, explain the resulting behavior, key decisions, and validation. when reviewing, report trigger, reachable path, impact, evidence, confidence, and smallest adequate fix. separate confirmed defects, optional improvements, product choices, pre-existing bugs, and deferred work. verify bot feedback instead of assuming it is valid. keep prs behavior-focused and readable; split independent changes without stripping necessary context. ask about genuine ambiguity, honor read-only boundaries, and follow current local workflow instructions.
 
 do not turn these into blanket bans on abstractions, mocks, casts, timers, duplicate fetches, or runtime validation. use judgment and the chosen task mode. prefer evidence and proportionality over maximal machinery or maximal minimalism.
+
+# design
+
+do not litter copy everywhere like a mini tutorial in software. UI should either be self explanatory, or users can just interact with it to see what it does. truly complex stuff can merit a wiki if we really need to (i will tell you if i want this lol)
