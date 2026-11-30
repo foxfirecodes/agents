@@ -3,13 +3,27 @@ set -euo pipefail
 
 usage() {
     cat <<'HELP'
-Usage: bootstrap.sh NEW_DIRECTORY [CLI_NAME]
+Usage: bootstrap.sh PROJECT_DIRECTORY [CLI_NAME]
 Create a Cargo CLI workspace for x86-64 and ARM64 Linux (GNU) and macOS.
-CLI_NAME defaults to the directory name. The parent directory must exist.
+Use a new directory under an existing parent or an existing empty directory.
+CLI_NAME defaults to the directory name.
 Optional exact pins: RUST_VERSION, ZIG_VERSION, CARGO_ZIGBUILD_VERSION.
 HELP
 }
 die() { printf 'bootstrap: %s\n' "$*" >&2; exit 1; }
+
+directory_is_empty() (
+    shopt -s dotglob nullglob
+    set -- "$1"/*
+    (( $# == 0 ))
+)
+
+check_empty_destination() {
+    [[ -d $dest && ! -L $dest ]] || die "destination is not a regular directory: $dest"
+    [[ -r $dest && -x $dest ]] || die "cannot inspect destination: $dest"
+    directory_is_empty "$dest" || die "destination is not empty: $dest"
+}
+
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
 if (( $# < 1 || $# > 2 )) || [[ -z $1 ]]; then usage >&2; exit 2; fi
 
@@ -17,8 +31,14 @@ if (( $# < 1 || $# > 2 )) || [[ -z $1 ]]; then usage >&2; exit 2; fi
 dest=$1
 [[ $dest == /* ]] || dest=$PWD/$dest
 while [[ $dest != / && $dest == */ ]]; do dest=${dest%/}; done
-[[ ! -e $dest && ! -L $dest ]] || die "destination already exists: $dest"
-[[ -d $(dirname "$dest") ]] || die "parent directory must exist: $(dirname "$dest")"
+reuse_dest=false
+if [[ -e $dest || -L $dest ]]; then
+    check_empty_destination
+    dest=$(cd "$dest" && pwd -P)
+    reuse_dest=true
+else
+    [[ -d $(dirname "$dest") ]] || die "parent directory must exist: $(dirname "$dest")"
+fi
 name=${2-${dest##*/}}
 [[ $name =~ ^[a-z][a-z0-9_-]*$ && $name != xtask ]] ||
     die "use a lowercase Cargo binary name starting with a letter, other than xtask"
@@ -133,9 +153,18 @@ raw = true
 run = "cargo xtask dist"
 TOML
 
-# mkdir also rejects a destination created by another process during scaffolding.
-mkdir "$dest"
+if "$reuse_dest"; then
+    check_empty_destination
+else
+    mkdir "$dest"
+fi
+# Claim the destination with the first generated directory. Concurrent
+# bootstraps cannot both create it, even if both passed the emptiness check.
+mkdir "$dest/.cargo"
+mv -n -- .cargo/config.toml "$dest/.cargo/"
+rmdir .cargo
 shopt -s dotglob
-mv -- "$stage"/* "$dest/"
+mv -n -- "$stage"/* "$dest/"
+directory_is_empty "$stage" || die "a scaffold path already exists in $dest"
 printf 'Created %s\n' "$dest"
 printf '  cd %q\n  mise trust mise.toml\n  mise install\n  mise run dist\n' "$dest"

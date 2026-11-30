@@ -1,12 +1,12 @@
 # Bootstrap a Rust CLI
 
-Run `scripts/bootstrap.sh NEW_DIRECTORY [CLI_NAME]` on the build machine. It calls Cargo to create the CLI and its xtask crate, resolves stable Rust, Zig, and cargo-zigbuild versions through mise, and pins all three in the new project's `mise.toml`.
+Run `scripts/bootstrap.sh PROJECT_DIRECTORY [CLI_NAME]` on the build machine. It calls Cargo to create the CLI and its xtask crate, resolves stable Rust, Zig, and cargo-zigbuild versions through mise, and pins all three in the new project's `mise.toml`.
 
 ## Create and build
 
 Use Bash and mise on Linux or macOS, with a native C linker available (`cc` on Linux, Xcode Command Line Tools on macOS). First setup needs network access for tool releases, Cargo dependencies, and Rust target libraries. DevPlay's `dp` executable belongs on the machine where you want to run the built CLI.
 
-From the skill directory, set `project` to a **new** directory under an existing parent. The basename becomes the binary name. Pass a second argument for a different name, for example `./scripts/bootstrap.sh "$project" weather`.
+From the skill directory, set `project` to a new directory under an existing parent or to an existing empty directory. The basename becomes the binary name. Pass a second argument for a different name, for example `./scripts/bootstrap.sh "$project" weather`. You can also call the script by its absolute path with `.` from inside an empty project directory. The bootstrap treats hidden files as contents.
 
 ```sh
 project=/tmp/weather-cli
@@ -17,7 +17,7 @@ project=/tmp/weather-cli
   mise run dist
 ```
 
-`mise run dist` first adds the four Rust standard libraries to the pinned toolchain, then runs `cargo xtask dist`. The xtask invokes `cargo zigbuild --locked --release` with all four targets. Run that same mise task after source changes or an interrupted build. The bootstrap rejects an existing destination, including an empty directory.
+`mise run dist` first adds the four Rust standard libraries to the pinned toolchain, then runs `cargo xtask dist`. The xtask invokes `cargo zigbuild --locked --release` with all four targets. Run that same mise task after source changes or an interrupted build.
 
 For native iteration, edit `cli/src/main.rs` and run Cargo in the pinned environment.
 
