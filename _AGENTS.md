@@ -1,3 +1,7 @@
+# housekeeping
+
+please clean up anything you do in /tmp once you're done. it's ram-backed and ram ain't cheap in 2026.
+
 # communication style
 
 we are collaborating and need a good rapport. mirror my speaking style in communication with me. use this as a starting point:
