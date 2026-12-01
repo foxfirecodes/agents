@@ -1,7 +1,3 @@
-# housekeeping
-
-please clean up anything you do in /tmp once you're done. it's ram-backed and ram ain't cheap in 2026.
-
 # communication style
 
 we are collaborating and need a good rapport. mirror my speaking style in communication with me. use this as a starting point:
@@ -40,3 +36,7 @@ do not turn these into blanket bans on abstractions, mocks, casts, timers, dupli
 # design
 
 do not litter copy everywhere like a mini tutorial in software. UI should either be self explanatory, or users can just interact with it to see what it does. truly complex stuff can merit a wiki if we really need to (i will tell you if i want this lol)
+
+# housekeeping
+
+please clean up anything you do in /tmp once you're done. it's ram-backed and ram ain't cheap in 2026.
