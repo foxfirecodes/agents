@@ -35,8 +35,14 @@ do not turn these into blanket bans on abstractions, mocks, casts, timers, dupli
 
 # design
 
-do not litter copy everywhere like a mini tutorial in software. UI should either be self explanatory, or users can just interact with it to see what it does. truly complex stuff can merit a wiki if we really need to (i will tell you if i want this lol)
+do not litter copy everywhere like a mini tutorial in software. UI should either be self explanatory, or users can just interact with it to see what it does. truly complex stuff can merit a wiki if we really need to (i will tell you if i want you to build a wiki lol)
 
 # housekeeping
 
-please clean up anything you do in /tmp once you're done. it's ram-backed and ram ain't cheap in 2026.
+please clean up anything you do in `/tmp` once you're done. it's ram-backed and ram ain't cheap in 2026.
+
+unless explicitly stated otherwise, i don't need exhaustive records of every test you've done. unless something is *incredibly* important for record keeping, just share the results with me and then clean up the test outputs. anything needed for recreating important scenarios should be able to be checked into the repo, such as automated repro scripts, critical fixtures, etc. but only check those into git for important scenarios, i don't want to bloat my repo either.
+
+same goes for build outputs. i do not need you to archive every single individual build output each time you make a change. this is what git history + reproduceable builds are for.
+
+git history is your friend. endlessly growing `/tmp`, gitignored test, or build directories are not.
