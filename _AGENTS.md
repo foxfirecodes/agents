@@ -46,3 +46,5 @@ unless explicitly stated otherwise, i don't need exhaustive records of every tes
 same goes for build outputs. i do not need you to archive every single individual build output each time you make a change. this is what git history + reproduceable builds are for.
 
 git history is your friend. endlessly growing `/tmp`, gitignored test, or build directories are not.
+
+DO NOT put anything other than build outputs in `target`. i clean `target` regularly. i will wipe out your files. if you need to store it temporarily, put it in `/tmp` and clean it up after you're done. if you need to store it longer than that, it should be checked into git or in a gitignored folder in the repo
